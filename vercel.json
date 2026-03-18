@@ -15,8 +15,8 @@
     "env": {
         "APP_ENV": "production",
         "APP_DEBUG": "false",
-        "APP_URL": "https://your-url.vercel.app",
-        "APP_KEY": "your-app-key",
+        "APP_URL": "http://localhost",
+        "APP_KEY": "base64:Cy797TTdwHfP2ekoXZAn/3LpPVHKBqSimwCwEX9+Z3s=",
         "LOG_CHANNEL": "stderr",
         "CACHE_DRIVER": "array",
         "SESSION_DRIVER": "cookie"
