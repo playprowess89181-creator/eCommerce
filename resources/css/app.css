@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .page-shell {
+        font-family: var(--font-sans);
+        background-image: radial-gradient(circle at 20% -30%, rgba(0, 0, 0, 0.05), transparent 36%),
+            radial-gradient(circle at 90% -20%, rgba(0, 0, 0, 0.04), transparent 30%);
+    }
+
+    .page-enter {
+        animation: page-slide 450ms ease both;
+    }
+
+    .nav-link {
+        @apply text-neutral-300 transition hover:text-white;
+    }
+
+    .hype-nav-link {
+        @apply text-neutral-600 transition hover:text-black;
+    }
+
+    .dropdown-panel {
+        @apply pointer-events-none origin-top scale-95 opacity-0 transition duration-300;
+    }
+
+    .group:hover .dropdown-panel {
+        @apply pointer-events-auto scale-100 opacity-100;
+    }
+
+    .dropdown-item {
+        @apply block rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-600 transition hover:bg-neutral-100 hover:text-black;
+    }
+
+    .hype-hero {
+        @apply relative overflow-hidden rounded-xl border border-neutral-200;
+    }
+
+    .hype-hero-overlay {
+        @apply absolute inset-0 flex flex-col justify-center bg-gradient-to-r from-black/75 via-black/45 to-transparent px-6 py-8 md:px-10;
+    }
+
+    .hype-overline {
+        @apply mb-2 text-[10px] font-bold uppercase tracking-[0.26em] text-neutral-200;
+    }
+
+    .hype-title {
+        @apply text-sm font-bold uppercase tracking-[0.24em] text-neutral-800;
+    }
+
+    .hype-view-link {
+        @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-600 transition hover:text-black;
+    }
+
+    .hype-grid {
+        @apply grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5;
+    }
+
+    .hype-product-card {
+        @apply rounded-lg border border-neutral-200 bg-white p-2.5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg;
+    }
+
+    .premium-btn {
+        @apply rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(255,255,255,0.25)];
+    }
+
+    .product-card {
+        @apply rounded-3xl border border-white/10 bg-neutral-900/60 p-4 transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:shadow-2xl hover:shadow-black/60;
+    }
+
+    .product-image-primary,
+    .product-image-secondary {
+        @apply absolute inset-0 h-full w-full object-cover transition duration-500;
+    }
+
+    .product-image-primary {
+        @apply opacity-100;
+    }
+
+    .product-image-secondary {
+        @apply scale-110 opacity-0;
+    }
+
+    .product-card:hover .product-image-primary {
+        @apply scale-105 opacity-0;
+    }
+
+    .product-card:hover .product-image-secondary {
+        @apply scale-100 opacity-100;
+    }
+
+    .quick-actions {
+        @apply pointer-events-none absolute right-3 top-3 flex translate-y-1 flex-col gap-2 opacity-0 transition duration-300;
+    }
+
+    .product-card:hover .quick-actions {
+        @apply pointer-events-auto translate-y-0 opacity-100;
+    }
+
+    .quick-action-btn {
+        @apply rounded-full border border-white/25 bg-black/70 px-3 py-1.5 text-xs text-white backdrop-blur transition hover:border-white hover:bg-white hover:text-black;
+    }
+
+    .trust-card {
+        @apply rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-center text-sm text-emerald-300;
+    }
+
+    .trust-card-small {
+        @apply rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2;
+    }
+
+    .filter-option {
+        @apply flex items-center gap-2;
+    }
+
+    .size-chip {
+        @apply rounded-full border border-white/20 px-3 py-1.5 text-sm transition hover:border-white hover:bg-white hover:text-black;
+    }
+
+    .field-label {
+        @apply block text-sm text-neutral-300;
+    }
+
+    .field-input {
+        @apply mt-2 w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-white outline-none transition placeholder:text-neutral-500 focus:border-white;
+    }
+}
+
+@keyframes page-slide {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
